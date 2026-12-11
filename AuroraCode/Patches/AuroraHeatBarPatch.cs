@@ -1,17 +1,23 @@
 using AuroraMod.AuroraCode.Characters;
+using AuroraMod.AuroraCode.Helpers;
 using AuroraMod.AuroraCode.Visuals;
 using HarmonyLib;
+using MegaCrit.Sts2.Core.Combat;
+using MegaCrit.Sts2.Core.ControllerInput;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Nodes.Combat;
+using MegaCrit.Sts2.Core.Nodes.CommonUi;
 
 namespace AuroraMod.AuroraCode.Patches;
 
 /// <summary>
-/// 奥萝拉 NCreature 就绪后挂上热量竖柱。只给本地玩家建（判定收在 <see cref="AuroraHeatBar.EnsureOn"/>）。
-/// 与 <see cref="AuroraModuleVisualPatch"/> 补同一个方法，Harmony 允许多个 Postfix 并存，互不影响。
+/// 为战斗中的奥萝拉挂热量柱，手柄可通过角色焦点查看热量说明。
 /// </summary>
-[HarmonyPatch(typeof(NCreature), nameof(NCreature._Ready))]
+[HarmonyPatch]
 public static class AuroraHeatBarPatch
 {
+    [HarmonyPostfix]
+    [HarmonyPatch(typeof(NCreature), nameof(NCreature._Ready))]
     public static void Postfix(NCreature __instance)
     {
         try
@@ -26,6 +32,19 @@ public static class AuroraHeatBarPatch
         catch
         {
             // 表现层失败不得打断战斗初始化。
+        }
+    }
+
+    [HarmonyPrefix]
+    [HarmonyPatch(typeof(NCreature), nameof(NCreature.ShowHoverTips))]
+    private static void AddHeatTipOnControllerFocus(NCreature __instance, ref IEnumerable<IHoverTip> __0)
+    {
+        if (NControllerManager.Instance?.InputType == InputType.Controller
+            && __instance.Entity.Player?.Character is Aurora
+            && __instance.Hitbox.HasFocus()
+            && CombatManager.Instance.IsInProgress)
+        {
+            __0 = AuroraMechanicTips.Build([AuroraMechanic.Heat], __0);
         }
     }
 }

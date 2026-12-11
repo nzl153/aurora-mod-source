@@ -6,13 +6,13 @@
     <Sts2DataDir>$(Sts2GameRoot)\data_sts2_windows_x86_64</Sts2DataDir>
     <Sts2WorkshopContentDir Condition="'$(Sts2WorkshopContentDir)'==''">$(Sts2GameRoot)\..\..\workshop\content\2868840</Sts2WorkshopContentDir>
     <BaseLibDll Condition="'$(BaseLibDll)'=='' And Exists('$(Sts2WorkshopContentDir)\3737335127\BaseLib\BaseLib.dll')">$(Sts2WorkshopContentDir)\3737335127\BaseLib\BaseLib.dll</BaseLibDll>
-    <!-- 测试版构建：dotnet build -p:Sts2Beta=true。STS2_V111：v0.111 起两个分支都有的接口；STS2_V113：只有测试版有的接口 -->
+    <!-- 测试版构建：dotnet build -p:Sts2Beta=true。STS2_V111：v0.111 起两个分支都有的接口；STS2_V113 / STS2_V115：只有测试版有的接口 -->
     <Sts2Beta Condition="'$(Sts2Beta)'==''">false</Sts2Beta>
     <DefineConstants>$(DefineConstants);STS2_V111</DefineConstants>
-    <DefineConstants Condition="'$(Sts2Beta)'=='true'">$(DefineConstants);STS2_BETA;STS2_V113</DefineConstants>
-    <Version>2.1.4</Version>
-    <AssemblyVersion>2.1.4.0</AssemblyVersion>
-    <FileVersion>2.1.4.0</FileVersion>
+    <DefineConstants Condition="'$(Sts2Beta)'=='true'">$(DefineConstants);STS2_BETA;STS2_V113;STS2_V115</DefineConstants>
+    <Version>2.1.5</Version>
+    <AssemblyVersion>2.1.5.0</AssemblyVersion>
+    <FileVersion>2.1.5.0</FileVersion>
     <TargetFramework>net9.0</TargetFramework>
     <TargetFramework Condition=" '$(GodotTargetPlatform)' == 'android' ">net9.0</TargetFramework>
     <EnableDynamicLoading>true</EnableDynamicLoading>
